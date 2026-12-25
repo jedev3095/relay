@@ -1659,8 +1659,41 @@ internal sealed class MainForm : Form
 		base.OnHandleDestroyed(e);
 	}
 
+	private bool mergedHeader;
+
+	[DllImport("user32.dll")]
+	private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+
+	protected override void OnResize(EventArgs e)
+	{
+		base.OnResize(e);
+		if (mergedHeader) Padding = new Padding(0, WindowState == FormWindowState.Maximized ? 0 : 4, 0, 0);
+		if (mergedHeader && webView?.CoreWebView2 != null)
+			webView.CoreWebView2.PostWebMessageAsString(WindowState == FormWindowState.Maximized ? "restore" : "maximize");
+	}
+
 	protected override void WndProc(ref Message m)
 	{
+		// Keep the system resize borders and replace only the caption.
+		const int WM_NCCALCSIZE = 0x83, WM_NCHITTEST = 0x84, HTTOP = 12;
+		if (mergedHeader && m.Msg == WM_NCCALCSIZE && m.WParam != IntPtr.Zero)
+		{
+			int left = Marshal.ReadInt32(m.LParam), top = Marshal.ReadInt32(m.LParam, 4);
+			base.WndProc(ref m);
+			int border = Marshal.ReadInt32(m.LParam) - left;
+			Marshal.WriteInt32(m.LParam, 4, top + (WindowState == FormWindowState.Maximized ? border : 0));
+			m.Result = IntPtr.Zero;
+			return;
+		}
+		if (mergedHeader && m.Msg == WM_NCHITTEST && WindowState == FormWindowState.Normal)
+		{
+			Point point = new Point(unchecked((int)m.LParam.ToInt64()));
+			if (point.Y < Top + 4 && point.X >= Left + 8 && point.X < Right - 8)
+			{
+				m.Result = (IntPtr)HTTOP;
+				return;
+			}
+		}
 		if (m.Msg == WM_HOTKEY)
 		{
 			int num = ((IntPtr)m.WParam).ToInt32();
@@ -1718,6 +1751,7 @@ internal sealed class MainForm : Form
 			await webView.EnsureCoreWebView2Async(environment);
 			webView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
 			webView.CoreWebView2.Settings.AreDevToolsEnabled = false;
+			webView.CoreWebView2.Settings.IsNonClientRegionSupportEnabled = true;
 			webView.CoreWebView2.WebMessageReceived += WebMessageReceived;
 			webReady = true;
 			using Stream ui = typeof(MainForm).Assembly.GetManifestResourceStream("relay.ui.index.html")
@@ -1782,7 +1816,17 @@ internal sealed class MainForm : Form
 			string type = root.GetProperty("type").GetString();
 			switch (type)
 			{
-			case "ready": SendWebState(); break;
+			case "ready":
+				mergedHeader = true;
+				BackColor = Color.FromArgb(32, 34, 38);
+				Padding = new Padding(0, 4, 0, 0);
+				// FRAMECHANGED without changing position, size, activation or Z order.
+				SetWindowPos(Handle, IntPtr.Zero, 0, 0, 0, 0, 0x37);
+				SendWebState();
+				break;
+			case "minimize": WindowState = FormWindowState.Minimized; break;
+			case "maximize": WindowState = WindowState == FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized; break;
+			case "close": BeginInvoke(new Action(Close)); break;
 			case "record": ToggleRecording(); break;
 			case "play": StartPlayback(); break;
 			case "stop": StopAll(); break;

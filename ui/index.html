@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relay</title>
 <style>
-  :root { color-scheme:dark; font:13px/1.45 'Segoe UI Variable', 'Segoe UI', sans-serif; background:#181a1d; color:#e3e5e8; --surface:#202226; --control:#292c31; --border:#36393f; --muted:#a5a9b1; --accent:#91b6ee; }
+  :root { color-scheme:dark; font:14px/1.4 'Segoe UI Variable', 'Segoe UI', sans-serif; background:#181a1d; color:#e3e5e8; --surface:#202226; --control:#292c31; --border:#36393f; --muted:#bac0ca; --accent:#91b6ee; }
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; overflow:hidden; }
   button, input, select { font:inherit; }
@@ -25,7 +25,7 @@
   nav button:hover { color:#fff; }
   nav button.active { color:#f2f3f5; font-weight:600; }
   nav button.active::after { content:''; position:absolute; height:2px; background:var(--accent); bottom:0; left:0; right:0; }
-  .activity { margin-left:auto; display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; white-space:nowrap; }
+  .activity { margin-left:auto; display:flex; align-items:center; gap:7px; color:var(--muted); font-size:13px; white-space:nowrap; }
   .activity::before { content:''; width:6px; height:6px; border-radius:50%; background:#838a96; }
   .activity[data-mode="recording"]::before { background:#ed777c; }
   .activity[data-mode="playing"]::before, .activity[data-mode="clicking"]::before { background:var(--accent); }
@@ -50,7 +50,7 @@
   input[type="checkbox"] { flex:none; margin:0; width:14px; height:14px; accent-color:var(--accent); }
   .number-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .field { min-width:0; margin-top:12px; }
-  .field label { display:block; color:var(--muted); font-size:12px; margin-bottom:5px; }
+  .field label { display:block; color:var(--muted); font-size:13px; margin-bottom:5px; }
   .field input, .field select { width:100%; min-width:0; height:32px; border-radius:4px; border:1px solid #474c54; background:#1c1e22; color:#eef0f3; padding:0 9px; }
   .field input:focus, .field select:focus { border-color:var(--accent); }
   .with-unit { display:flex; align-items:center; position:relative; }
@@ -60,8 +60,8 @@
   .macro-file { margin-top:20px; border-top:1px solid var(--border); padding-top:14px; }
   .macro-file .section-title { margin:0 0 8px; }
   .action.secondary { min-height:32px; font-weight:400; }
-  .file-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:12px; min-height:28px; padding:9px 0 0; }
-  .stats { display:flex; gap:16px; margin-top:10px; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  .file-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:13px; min-height:28px; padding:9px 0 0; }
+  .stats { display:flex; gap:16px; margin-top:10px; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
   .stat { display:flex; gap:4px; align-items:baseline; }
   .stat b { font-weight:500; color:#e3e5e8; }
   .events-panel { min-width:0; min-height:0; display:flex; flex-direction:column; padding:0 18px; }
@@ -70,8 +70,8 @@
   .macro-layout.no-events .events-panel { display:none; }
   .events-head { flex:none; display:flex; align-items:center; justify-content:space-between; min-height:60px; gap:12px; }
   .events-head h2, .settings h2 { margin:0; font-size:14px; font-weight:600; }
-  .quiet-button { border:1px solid #40444c; background:var(--control); color:#e3e5e8; border-radius:4px; min-height:30px; padding:0 10px; font-size:12px; }
-  .event-help { flex:none; padding:0 0 12px; color:var(--muted); font-size:12px; }
+  .quiet-button { border:1px solid #40444c; background:var(--control); color:#e3e5e8; border-radius:4px; min-height:30px; padding:0 10px; font-size:13px; }
+  .event-help { flex:none; padding:0 0 12px; color:var(--muted); font-size:13px; }
   .event-help summary { cursor:pointer; width:max-content; }
   .event-help div { margin-top:8px; line-height:1.7; max-width:560px; }
   .event-help b { color:#d7d9de; font-weight:600; }
@@ -87,7 +87,7 @@
   .cell-muted { color:#89919e; }
   .cell-empty { color:#626b79; text-align:center; }
   tbody tr:nth-child(even) td { background:#1b1d21; }
-  tbody tr:hover td { background:#22262c; }
+  tbody tr:hover td:not(.empty) { background:#22262c; }
   tbody tr:focus-within td { background:#242a33; }
   td input { width:100%; min-width:0; height:26px; border:1px solid transparent; border-radius:3px; background:transparent; color:#eef0f3; padding:2px 3px; font:inherit; text-align:inherit; }
   td input:hover { border-color:#4a535f; }
@@ -100,19 +100,19 @@
   .settings-grid { display:grid; grid-template-columns:minmax(250px,1fr) minmax(270px,1fr); max-width:900px; gap:40px; align-items:start; }
   .settings-column { display:flex; flex-direction:column; gap:24px; min-width:0; }
   .card { min-width:0; }
-  .card p { color:var(--muted); margin:5px 0 16px; font-size:12px; }
+  .card p { color:var(--muted); margin:5px 0 16px; font-size:13px; }
   .layout-choice { display:flex; gap:10px; align-items:flex-start; padding:10px 0; cursor:pointer; }
   .layout-choice + .layout-choice { border-top:1px solid #30343b; }
   .layout-choice input { margin-top:3px; }
   .layout-choice span { display:block; font-weight:500; }
-  .layout-choice small { display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:3px; }
+  .layout-choice small { display:block; color:var(--muted); font-size:13px; font-weight:400; margin-top:3px; }
   .autoclicker-card { border-top:1px solid var(--border); padding-top:18px; }
   .autoclicker-card .number-grid { gap:16px; }
   .autoclicker-card .field { margin-top:0; }
   .hotkey-row { display:grid; grid-template-columns:minmax(90px,1fr) minmax(140px,184px); gap:12px; align-items:center; min-height:44px; border-top:1px solid #30343b; }
-  .hotkey-row button { min-height:30px; padding:4px 8px; border-radius:4px; border:1px solid #474c54; background:var(--control); color:#e3e5e8; font:12px Consolas,monospace; overflow-wrap:anywhere; }
+  .hotkey-row button { min-height:30px; padding:4px 8px; border-radius:4px; border:1px solid #474c54; background:var(--control); color:#e3e5e8; font:13px Consolas,monospace; overflow-wrap:anywhere; }
   .hotkey-row button.capturing { border-color:var(--accent); background:#283649; }
-  footer { flex:none; min-height:28px; display:flex; align-items:center; padding:4px 16px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; }
+  footer { flex:none; min-height:28px; display:flex; align-items:center; padding:4px 16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
   #status { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   @media(max-width:820px) { header { gap:24px; } .macro-layout { grid-template-columns:246px minmax(0,1fr); } aside { padding:16px 12px; } .events-panel { padding:0 12px; } th, td { padding-left:4px; padding-right:4px; } .settings { padding:20px; } .settings-grid { gap:24px; grid-template-columns:minmax(220px,1fr) minmax(250px,1fr); } .hotkey-row { grid-template-columns:minmax(80px,1fr) minmax(130px,160px); gap:8px; } }
   @media(max-width:620px) { .settings-grid { grid-template-columns:1fr; gap:24px; } }
@@ -127,6 +127,39 @@
   body.compact .settings { padding:20px 16px; }
   body.compact .hotkey-row { grid-template-columns:minmax(100px,1fr) minmax(150px,190px); }
   @media(forced-colors:active) { .activity::before { background:CanvasText; } nav button.active::after { background:Highlight; } .action.play { border-color:ButtonText; } }
+  .action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  aside > .action-grid .action { white-space:nowrap; gap:5px; padding:4px; font-size:13px; }
+  .action svg { width:14px; height:14px; }
+  aside > .action-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.22fr); }
+  #click svg { display:none; }
+  .action kbd { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:12px/15px 'Segoe UI',sans-serif; opacity:.85; }
+  .primary:not(:disabled):not(.is-active) { background:#973946; border-color:#c45c68; color:white; }
+  .primary:not(:disabled):not(.is-active):hover { background:#ad4050; }
+  .primary:not(:disabled) svg { color:#fff; }
+  #click-summary { color:var(--muted); margin-top:6px; font-size:12px; text-align:right; }
+  aside .section-title { margin:12px 0 5px; }
+  aside .macro-file { margin-top:12px; padding-top:10px; }
+  aside { padding-block:12px 8px; }
+  aside .check { min-height:26px; }
+  aside .field { margin-top:8px; }
+  aside .stats { margin-top:4px; }
+  .events-panel.is-empty .events-head { min-height:48px; }
+  .events-panel.is-empty :is(#edit,.event-help,thead) { display:none; }
+  .events-panel.is-empty .table-wrap { display:grid; align-items:center; }
+  .events-panel.is-empty .empty { padding:12px 8px 48px; font-size:13px; }
+  .empty svg { color:#959fac; }
+  header, body.compact header { padding-right:0; app-region:drag; -webkit-app-region:drag; user-select:none; }
+  header button, header nav, .caption { app-region:no-drag; -webkit-app-region:no-drag; }
+  .caption { display:flex; height:100%; }
+  .caption button { width:46px; font:11px "Segoe Fluent Icons","Segoe MDL2 Assets"; border:0; background:transparent; color:#e4e6eb; }
+  .caption button:hover { background:#36393f; }
+  #close:hover { background:#c42b1c; color:white; }
+  @media(max-width:520px) {
+    body.compact header, header { gap:10px; padding-left:10px; }
+    header nav { gap:8px; }
+    .caption button { width:34px; }
+    .activity { font-size:11px; }
+  }
 </style>
 </head>
 <body>
@@ -135,6 +168,11 @@
     <div class="brand"><h1>relay</h1></div>
     <nav aria-label="Main"><button id="macro-tab" class="active" type="button" aria-controls="macro-page" aria-pressed="true">Macro</button><button id="settings-tab" type="button" aria-controls="settings-page" aria-pressed="false">Settings</button></nav>
     <div class="activity" id="activity" data-mode="idle">Idle</div>
+    <div class="caption">
+      <button id="minimize" aria-label="Minimize" title="Minimize">&#xE921;</button>
+      <button id="maximize" aria-label="Maximize" title="Maximize">&#xE922;</button>
+      <button id="close" aria-label="Close" title="Close">&#xE8BB;</button>
+    </div>
   </header>
   <main>
     <section id="macro-page" class="page active" aria-label="Macro">
@@ -146,6 +184,7 @@
             <button class="action stop" id="stop" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg>Stop all</button>
             <button class="action click" id="click" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="1.5" width="9" height="13" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2v4" stroke="currentColor" stroke-width="1.3"/></svg><span id="click-label">Autoclicker</span></button>
           </div>
+          <div id="click-summary"></div>
           <div class="section-title">Playback</div>
           <label class="check" title="Replay mouse movement as relative distances, useful for games."><input id="relativeMouse" type="checkbox">Relative mouse movement</label>
           <label class="check"><input id="restoreCursor" type="checkbox">Restore cursor position</label>
@@ -196,6 +235,7 @@
 <script>
   const $ = id => document.getElementById(id);
   const send = (type, extra = {}) => window.chrome.webview.postMessage({type, ...extra});
+  for (const id of ['minimize','maximize','close']) $(id).onclick=()=>send(id);
   const labels = {record:'Record / stop', play:'Play', stop:'Stop all', click:'Autoclicker', save:'Save macro', load:'Load macro'};
   const shortcut = value => String(value ?? '').replace(/\bControl\b/g, 'Ctrl').replace(/\bOemplus\b/g, '=').replace(/\bOemMinus\b/g, '-').replace(/\bD([0-9])\b/g, '$1');
   const fields = ['t','type','x','y','dx','dy','button','wheel','key'];
@@ -252,6 +292,16 @@
     for (const [id, disabled] of Object.entries({record:next.playing,play:next.busy||!next.eventCount,stop:!next.busy&&!next.clicking,click:next.busy&&!next.clicking,save:next.busy||!next.eventCount,load:next.busy,edit:next.busy||!next.eventCount})) $(id).disabled=disabled;
     for (const name of ['relativeMouse','restoreCursor','continuousPlayback','compactMode','showEvents']) $(name).checked=next.options[name];
     for (const name of ['speed','mouseScale','clickInterval','clickButton']) if (document.activeElement!==$(name)) $(name).value=next.options[name];
+    for (const action of ['record','play','stop','click']) {
+      const button=$(action);
+      const hint=button.querySelector('kbd') || button.appendChild(document.createElement('kbd'));
+      const key=shortcut(next.hotkeys[action]).replace(/ +[+] +/g,'+');
+      hint.textContent=key;
+      hint.hidden=key.length>5 || (action!=='click' && key.length>3);
+    }
+    const mouseButton=$('clickButton').selectedOptions[0]?.textContent;
+    $('click-summary').textContent=mouseButton+' click every '+next.options.clickInterval+' ms';
+    document.querySelector('.events-panel').classList.toggle('is-empty', !next.eventCount);
     const scroller=document.querySelector('.table-wrap'), oldScroll=scroller.scrollTop;
     scroller.classList.toggle('is-editing', next.editing);
     const rows=next.events||[];
@@ -272,7 +322,14 @@
     captureAction=button.dataset.action;
     send('beginHotkey'); render(state); document.querySelector('button[data-action="'+captureAction+'"]').focus();
   });
-  window.chrome.webview.addEventListener('message', event => render(event.data));
+  window.chrome.webview.addEventListener('message', event => {
+    if (typeof event.data !== 'string') return render(event.data);
+    const restore=event.data==='restore';
+    const button=$('maximize');
+    button.textContent=restore ? '\uE923' : '\uE922';
+    button.title=restore ? 'Restore' : 'Maximize';
+    button.setAttribute('aria-label',button.title);
+  });
   send('ready');
 </script>
 </body>
